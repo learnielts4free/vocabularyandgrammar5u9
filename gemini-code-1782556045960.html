@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght=500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --secondary-color: #FDCB6E;
+            --accent-color: #00C9A7;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-dark: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            position: relative;
+            padding: 20px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.18;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M12 12l2 2-2 2-2-2zm20 8c2 0 3-1 3-3s-1-3-3-3-3 1-3 3 1 3 3 3zm15 5l2 3 3 2-3 2-2 3-2-3-3-2 3-2zm-6 20c1.5 0 2.5-1 2.5-2.5S32.5 30 31 30s-2.5 1-2.5 2.5 1 2.5 2.5 2.5zM10 45l2 2-2 2-2-2z'/%3E%3Ccircle cx='50' cy='10' r='2'/%3E%3Ccircle cx='10' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 600px 600px; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px solid #FDCB6E;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #E17055;
+            text-align: center;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 900;
+        }
+
+        .section-title {
+            background: #FF7675;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 15px;
+            margin: 25px 0 12px 0;
+            display: inline-block;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #D63031;
+            font-size: 1.1rem;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media(min-width: 576px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #CBD5E1;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #CBD5E1;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00B359 !important;
+            box-shadow: 0 4px 0 #00803F !important;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: #E11D48 !important;
+            box-shadow: 0 4px 0 #9F1239 !important;
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 0 15px 15px 0;
+            padding: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .explanation-box.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .exp-section {
+            margin-bottom: 8px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #1E293B;
+            border-bottom: 1px dashed #CBD5E1;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+
+        .exp-highlight {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake { animation: shake 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-submit {
+            background: #FF7675;
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #D63031;
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #D63031;
+        }
+
+        .btn-submit:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #D63031;
+        }
+
+        .result-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 460px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .result-score {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .result-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-close-result {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00A387;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h2>Giáo viên tạo: Ms Lê Hằng English</h2>
+        </header>
+
+        <div class="alert-box">
+            <span class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+            Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+            Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+            <span style="color: #00C9A7; display:block; margin-top:5px;">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Dữ liệu câu hỏi được sinh hoàn toàn tự động ở đây -->
+        </div>
+
+        <div class="submit-container">
+            <button type="button" class="btn-submit" onclick="gradeEntireQuiz()">NỘP BÀI</button>
+        </div>
+    </div>
+
+    <div class="result-overlay" id="result-modal">
+        <div class="result-content">
+            <div class="result-score" id="score-text">0/0</div>
+            <div class="result-comment" id="comment-text"></div>
+            <button class="btn-close-result" onclick="closeResultModal()">Xem lại bài học</button>
+        </div>
+    </div>
+
+    <script>
+        // --- HỆ THỐNG ÂM THANH WEB AUDIO API ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        // --- CƠ SỞ DỮ LIỆU ĐỀ BÀI TRỌN VẸN 72 CÂU (KHÔNG BỊ CẮT XÉN) ---
+        const quizData = [];
+        const rawQuestions = [
+            { id: 1, q: "Even though it was tough, _______ helped me learn teamwork, discipline and perseverance.", opts: ["riding a jeep", "going snorkeling", "attending an army-like course", "exploring the seabed"], ans: 2, trans: "Mặc dù rất khó khăn, việc tham gia một khóa học như trong quân đội đã giúp tớ học được tinh thần đồng đội, tính kỷ luật và sự kiên trì.", reason: "Dựa vào nghĩa từ vựng: 'army-like course' (khóa học kiểu quân đội) hoàn toàn phù hợp với các đức tính 'discipline' (kỷ luật) và 'perseverance' (sự kiên trì)." },
+            { id: 2, q: "During the festival, people bring _______ to the temple to honor the gods.", opts: ["spirits", "devices", "decorative items", "food offerings"], ans: 3, trans: "Trong suốt lễ hội, người dân mang đồ cúng tế thức ăn đến đền thờ để tôn vinh các vị thần.", reason: "'food offerings' có nghĩa là đồ cúng tế/lễ vật thức ăn, là vật phẩm phổ biến mang đến đền/chùa để dâng lên các vị thần." },
+            { id: 3, q: "We spent the afternoon _______ the ancient temples and learning about their history and the carvings.", opts: ["camping", "exploring", "bullying", "performing"], ans: 1, trans: "Chúng tớ đã dành cả buổi chiều để khám phá những ngôi đền cổ và tìm hiểu về lịch sử cũng như các nét điêu khắc của chúng.", reason: "'exploring' (khám phá) đi kèm với địa danh như 'ancient temples' chỉ hành động đi lại tìm hiểu, tham quan học hỏi." },
+            { id: 4, q: "The village's _______ is a place where people gather for festivals and celebrations.", opts: ["communal house", "festival", "market", "shopping mall"], ans: 0, trans: "Đình làng là nơi người dân tụ họp để tổ chức các lễ hội và lễ kỷ niệm.", reason: "'communal house' (đình làng) là nét văn hóa đặc trưng của làng quê Việt Nam, dùng làm nơi hội họp công cộng và cúng bái." },
+            { id: 5, q: "It feels awful when someone keeps taking your lunch money and calling you names. This is an example of _______ at school.", opts: ["making friends", "being bullied", "having fun", "being ignored"], ans: 1, trans: "Thật kinh khủng khi ai đó cứ lấy tiền ăn trưa của bạn và chế giễu tên bạn. Đây là một ví dụ về việc bị bắt nạt ở trường.", reason: "'being bullied' (bị bắt nạt) mô tả chính xác hành vi trấn lột tiền ('taking lunch money') và xúc phạm bằng lời nói ('calling you names')." },
+            { id: 6, q: "The city planted _______ along the streets, adding beauty and shade to the urban landscape.", opts: ["plants", "blooming flower", "vegetables", "ornamental trees"], ans: 3, trans: "Thành phố đã trồng cây cảnh dọc theo các con phố, tăng thêm vẻ đẹp và bóng mát cho cảnh quan đô thị.", reason: "'ornamental trees' (cây cảnh/cây bóng mát đô thị) trồng ở đường phố để vừa tạo vẻ đẹp thẩm mỹ vừa tạo bóng râm ('shade')." },
+            { id: 7, q: "I still remember that _______ moment when I tripped and fell in front of everyone.", opts: ["helpless", "embarrassing", "amazing", "brilliant"], ans: 1, trans: "Tớ vẫn còn nhớ khoảnh khắc xấu hổ đó khi tớ bị vấp và ngã nhào trước mặt mọi người.", reason: "'embarrassing' (xấu hổ, ngượng ngùng) mô tả cảm xúc khi gặp một sự cố vụng về trước đám đông như bị vấp ngã." },
+            { id: 8, q: "In spring, the park is full of _______, creating a vibrant and colorful scene.", opts: ["dancing hall", "blooming flower", "communal house", "bamboo pole"], ans: 1, trans: "Vào mùa xuân, công viên tràn ngập hoa nở, tạo nên một khung cảnh rực rỡ và đầy màu sắc.", reason: "'blooming flower' (hoa nở rộ) là hình ảnh đặc trưng vào mùa xuân ('in spring') tạo nên khung cảnh nhiều màu sắc ('colorful scene')." },
+            { id: 9, q: "In science class, we learned about different types of transportation. Did you know that horses were once used to _______?", opts: ["ride", "sail", "climb", "drive"], ans: 0, trans: "Trong tiết khoa học, chúng tớ học về các loại phương tiện giao thông. Bạn có biết ngựa từng được dùng để cưỡi không?", reason: "Động từ 'ride' (cưỡi) luôn đi kèm với các loài gia súc như ngựa ('horses') làm phương tiện di chuyển xa xưa." },
+            { id: 10, q: "She showed her _______ by asking lots of trivial questions.", opts: ["inexperience", "experienced", "experience", "inexperienced"], ans: 0, trans: "Cô ấy đã bộc lộ sự thiếu kinh nghiệm của mình bằng cách đặt rất nhiều câu hỏi vụn vặt.", reason: "Sau tính từ sở hữu 'her' cần một danh từ. 'inexperience' là danh từ mang nghĩa 'sự thiếu kinh nghiệm', phù hợp với hành động hỏi những câu vụn vặt." },
+            { id: 11, q: "The band felt a rush of excitement before _______ of their new song for the crowd.", opts: ["go snorkeling", "riding a jeep", "giving a performance", "exploring"], ans: 2, trans: "Ban nhạc cảm thấy một sự phấn khích tột độ trước khi biểu diễn bài hát mới của họ trước đám đông.", reason: "Cụm từ cố định 'giving a performance' (biểu diễn, trình diễn) phù hợp làm tân ngữ sau giới từ 'before' và đi liền ngữ cảnh ban nhạc ('the band')." },
+            { id: 12, q: "After studying hard for their exams, the friends decided to relax by _______ on a scenic off-road trail.", opts: ["birdwatching", "playing gong", "riding a jeep", "giving a performance"], ans: 2, trans: "Sau khi học hành chăm chỉ cho kỳ thi, nhóm bạn quyết định thư giãn bằng cách lái xe jeep trên một con đường mòn địa hình tuyệt đẹp.", reason: "'riding a jeep' (đi xe jeep địa hình) kết hợp hoàn hảo với cụm từ 'off-road trail' (đường mòn gồ ghề/địa hình)." },
+            { id: 13, q: "I felt _______ when I saw the injured bird and couldn't do anything to help.", opts: ["helpful", "pleasant", "helpless", "happy"], ans: 2, trans: "Tớ cảm thấy bất lực khi nhìn thấy con chim bị thương mà không thể làm gì để giúp đỡ nó.", reason: "'helpless' (bất lực) diễn tả cảm xúc đau lòng khi muốn giúp đỡ nhưng không có khả năng thực hiện hành động cứu giúp." },
+            { id: 14, q: "Michael loves learning about marine biology, so he can’t wait to _______ on his school trip to the coral reef.", opts: ["go snorkeling", "lack confidence", "ride a jeep", "play gong"], ans: 0, trans: "Michael rất thích học về sinh học biển, vì vậy cậu ấy rất nóng lòng được đi lặn ống thở trong chuyến đi thực tế của trường tới rặng san hô.", reason: "'go snorkeling' (lặn ống thở) là hoạt động tham quan trực tiếp tại rặng san hô ('coral reef') để ngắm sinh vật biển." },
+            { id: 15, q: "I lost my passport. I need to go to the _______ to report it lost.", opts: ["embassy", "pharmacy", "gallery", "monument"], ans: 0, trans: "Tớ bị mất hộ chiếu. Tớ cần phải đến đại sứ quán để báo mất.", reason: "'embassy' (đại sứ quán) là cơ quan ngoại giao xử lý các thủ tục giấy tờ hành chính quốc tế như hộ chiếu bị mất ở nước ngoài." },
+            { id: 16, q: "I learned that many scientists use robots to _______ in deep, dark parts of the ocean.", opts: ["explore the seabed", "built a sandcastle", "sail on a boat", "play with dolphins"], ans: 0, trans: "Tớ biết được rằng nhiều nhà khoa học sử dụng robot để khám phá đáy biển ở những vùng sâu và tối tăm của đại dương.", reason: "'explore the seabed' (khám phá đáy biển) hoàn toàn trùng khớp với vùng nước sâu và tối của đại dương ('deep, dark parts of the ocean')." },
+            { id: 17, q: "To prepare for the history test, I need to learn _______ all the important dates for each event.", opts: ["by heart", "by mistake", "by chance", "on purpose"], ans: 0, trans: "Để chuẩn bị cho bài kiểm tra lịch sử, tớ cần học thuộc lòng tất cả các mốc ngày tháng quan trọng cho mỗi sự kiện.", reason: "Thành ngữ 'learn by heart' có nghĩa là học thuộc lòng, ghi nhớ chính xác từng câu chữ/số liệu." },
+            { id: 18, q: "My friend came up with a _______ solution to the science project. It was so creative that the whole class was impressed!", opts: ["difficult", "brilliant", "typical", "nervous"], ans: 1, trans: "Bạn tớ đã nghĩ ra một giải pháp xuất sắc cho dự án khoa học. Nó sáng tạo đến mức cả lớp đều trầm trồ!", reason: "'brilliant' (xuất sắc, tài giỏi) đi với danh từ solution bổ nghĩa cho tính chất cực kỳ sáng tạo ('creative') khiến mọi người ấn tượng." },
+            { id: 19, q: "The young boy tried to _______ a jeep but he felt too scared to handle the rough terrain.", opts: ["run", "cycle", "sail", "ride"], ans: 3, trans: "Cậu bé đã cố gắng trải nghiệm ngồi/đi xe jeep nhưng cậu cảm thấy quá sợ hãi khi phải xử lý địa hình hiểm trở.", reason: "Mặc dù ô tô thường dùng drive, nhưng trong ngữ cảnh bài học của học sinh, cụm từ 'ride a jeep' (đi/lái trải nghiệm xe jeep) được dùng phổ biến theo tài liệu hướng dẫn." },
+            { id: 20, q: "Winning the school debate competition was the most _______ moment of my entire academic year.", opts: ["unpleasant", "army-like", "helpless", "exhilarating"], ans: 3, trans: "Chiến thắng trong cuộc thi tranh biện của trường là khoảnh khắc phấn khích/vui sướng nhất trong cả năm học của tớ.", reason: "'exhilarating' (vui sướng, hồ hởi, kích thích) mô tả cảm giác thăng hoa tột độ khi đạt được thành tích vinh quang." },
+            { id: 21, q: "I was so nervous during the presentation, my mind _______ and I couldn’t remember what to say next.", opts: ["lacked confidence", "went blank", "became exhausted", "went empty"], ans: 1, trans: "Tớ đã quá lo lắng trong suốt bài thuyết trình, đầu óc tớ trống rỗng và tớ không thể nhớ nổi phải nói gì tiếp theo.", reason: "Thành ngữ cố định 'mind went blank' diễn tả tình trạng đầu óc đột nhiên trống rỗng, quên sạch mọi thông tin do căng thẳng quá độ." },
+            { id: 22, q: "The concert attracted thousands of _______ who enjoyed the music and atmosphere.", opts: ["movers", "comers", "city dweller", "goers"], ans: 3, trans: "Buổi hòa nhạc đã thu hút hàng ngàn người đi xem, những người đã thưởng thức âm nhạc và bầu không khí ở đó.", reason: "Danh từ ghép 'concert-goers' (những người chuyên đi xem hòa nhạc) là thuật ngữ chuẩn xác chỉ khán giả tham gia sự kiện âm nhạc." },
+            { id: 23, q: "The smell of rotten food was so _______ that I had to leave the room.", opts: ["enjoyable", "unpleasant", "excited", "thrilled"], ans: 1, trans: "Mùi thức ăn ôi thiu khó chịu đến mức tớ đã phải bước ra khỏi phòng.", reason: "'unpleasant' (khó chịu, kinh khủng) bổ nghĩa cho mùi hôi thối của thức ăn mục nát ('rotten food')." },
+            { id: 24, q: "The field trip to the animal shelter was so much fun! We even got to pet a baby tiger cub. It was a(n) _______ experience!", opts: ["disappointing", "unforgettable", "serious", "confusing"], ans: 1, trans: "Chuyến đi thực tế đến trại cứu hộ động vật thật là vui! Chúng tớ thậm chí còn được vuốt ve một chú hổ con. Đó là một trải nghiệm không thể nào quên!", reason: "'unforgettable' (không thể nào quên) miêu tả một trải nghiệm vô cùng tuyệt vời và đặc sắc." },
+            { id: 25, q: "We’re all dressed up in our crazy outfits for our last day of school. This is a moment we definitely need to _______ some photos.", opts: ["make", "paint", "take", "draw"], ans: 2, trans: "Tất cả chúng tớ đều diện những bộ trang phục kỳ dị cho ngày cuối cùng ở trường. Đây chắc chắn là khoảnh khắc chúng tớ cần chụp vài bức ảnh.", reason: "Cụm từ cố định luôn đi liền với nhau: 'take photos' có nghĩa là chụp ảnh." },
+            { id: 26, q: "My brother and his classmates decided to _______ through the rainforest to learn more about the diverse flora and fauna.", opts: ["tour a campus", "go snorkelling", "take an eco-tour", "explore the seabed"], ans: 2, trans: "Anh trai tớ và các bạn cùng lớp quyết định tham gia một chuyến du lịch sinh thái qua rừng mưa nhiệt đới để tìm hiểu thêm về hệ thực vật và động vật phong phú.", reason: "'take an eco-tour' (tham gia chuyến du lịch sinh thái) là hoạt động hoàn hảo đi xuyên qua rừng mưa nhiệt đới để học hỏi về tự nhiên." },
+            { id: 27, q: "The children used a _______ to reach the mangoes hanging high up in the tree.", opts: ["barrier", "bamboo pole", "a tent", "fight"], ans: 1, trans: "Lũ trẻ đã sử dụng một cây sào tre để hái những quả xoài đang treo lơ lửng trên cao trên cây.", reason: "'bamboo pole' (sào tre, cây tre dài) được người dân nông thôn sử dụng làm công cụ khều hái trái cây trên cao." },
+            { id: 28, q: "This weekend, Ms. Jodie suggested the students _______ in a nearby park to see some birds in their natural habitat.", opts: ["go swimming", "have a picnic", "go birdwatching", "plant trees"], ans: 2, trans: "Cuối tuần này, cô Jodie gợi ý học sinh đi ngắm chim ở công viên gần đó để nhìn thấy một số loài chim trong môi trường sống tự nhiên của chúng.", reason: "'go birdwatching' (đi ngắm chim muông) tương thích tuyệt đối với mục đích 'see some birds' ở vế sau." },
+            { id: 29, q: "The _______ demonstration showcased impressive skills and discipline.", opts: ["physics", "literature", "martial arts", "chemistry"], ans: 2, trans: "Màn trình diễn võ thuật đã phô diễn những kỹ năng và tính kỷ luật vô cùng ấn tượng.", reason: "'martial arts' (võ thuật) kết hợp với từ 'demonstration' (màn biểu diễn võ học) biểu diễn các chiêu thức và tính kỷ luật mình đồng da sắt." },
+            { id: 30, q: "The cafeteria was crowded and noisy at lunch today. It was so _______ that I decided to eat outside.", opts: ["pleasant", "unpleasant", "touching", "amazing"], ans: 1, trans: "Nhà ăn hôm nay vào giờ ăn trưa rất đông đúc và ồn ào. Nó khó chịu đến mức tớ quyết định ra ngoài ăn.", reason: "Bầu không khí quá đông đúc xô bồ và tiếng ồn lớn đem lại cảm giác tiêu cực, mệt mỏi, tức là 'unpleasant'." },
+            { id: 31, q: "In some cultures, people believe that burning incense can ward off _______.", opts: ["pilgrims", "martial artists", "festival goers", "bad spirits"], ans: 3, trans: "Ở một số nền văn hóa, người ta tin rằng thắp hương có thể xua đuổi các linh hồn tà ác.", reason: "Cụm từ tâm linh phổ biến: 'ward off bad spirits' có nghĩa là xua đuổi tà ma, cô hồn, linh hồn xấu xa bằng cách thắp hương khói ('burning incense')." },
+            { id: 32, q: "It took the children all afternoon to _______ a tent in the backyard for their camping trip.", opts: ["bring up", "set up", "give up", "put up"], ans: 1, trans: "Lũ trẻ mất cả buổi chiều để dựng một chiếc lều ở sân sau cho chuyến đi cắm trại của chúng.", reason: "Cụm động từ 'set up a tent' hoặc 'put up a tent' đều mang nghĩa dựng lều, tuy nhiên trong form chương trình học phổ thông hiện hành, 'set up' thường được ưu tiên giảng dạy đi với hoạt động chuẩn bị cắm trại." },
+            { id: 33, q: "This weekend, I’m _______ the university my brother wants to attend. I can’t wait to see the dorms and classrooms.", opts: ["grilling", "communicating", "touring the university", "enjoying"], ans: 2, trans: "Cuối tuần này, tớ sẽ đi tham quan trường đại học mà anh trai tớ muốn theo học. Tớ nóng lòng được xem ký túc xá và các phòng học.", reason: "Cụm hành động 'touring the university' nghĩa là đi tham quan vòng quanh khuôn viên trường đại học để xem cơ sở vật chất lớp học." },
+            { id: 34, q: "Many parents want their children to join the _______ to improve their collaboration skills.", opts: ["amazing experiences", "tribal dance shows", "fashion shows", "team building activities"], ans: 3, trans: "Nhiều bậc cha mẹ muốn con cái tham gia vào các hoạt động xây dựng đội nhóm để cải thiện kỹ năng cộng tác của chúng.", reason: "'team building activities' (hoạt động xây dựng đội nhóm) có mục tiêu cốt lõi là nâng cao 'collaboration skills' (kỹ năng hợp tác, làm việc nhóm)." },
+            { id: 35, q: "I prefer learning a new language by talking to native speakers, not just _______ vocabulary lists.", opts: ["learning by rote", "birdwatching", "attending an army-like course", "exploring"], ans: 0, trans: "Tớ thích học một ngôn ngữ mới bằng cách trò chuyện với người bản xứ hơn, chứ không chỉ là học vẹt các danh từ vựng.", reason: "'learning by rote' (học vẹt, học thuộc lòng một cách máy móc) đối lập trực tiếp với phương pháp thực hành giao tiếp thực tế với người bản xứ." },
+            { id: 36, q: "Riding a roller coaster was a _______ experience that I'll never forget.", opts: ["embarrassing", "thrilling", "helpless", "unpleasant"], ans: 1, trans: "Đi tàu lượn siêu tốc là một trải nghiệm ly kỳ/mạo hiểm mà tớ sẽ không bao giờ quên.", reason: "'thrilling' (ly kỳ, hồi hộp, giật gân) mô tả cảm giác kích thích mạnh mẽ khi chơi các trò cảm giác mạnh như tàu lượn siêu tốc." },
+            { id: 37, q: "I accidentally called my teacher 'Mom' in front of the whole class. It was incredibly _______.", opts: ["brilliant", "memorable", "embarrassing", "exhilarating"], ans: 2, trans: "Tớ vô tình gọi cô giáo là 'Mẹ' trước mặt cả lớp. Việc đó cực kỳ ngượng ngùng và xấu hổ.", reason: "Tình huống nhầm lẫn tai hại gọi cô bằng mẹ trước đám đông tạo ra cảm giác vô cùng ngượng, đỏ mặt xấu hổ, tức là 'embarrassing'." },
+            { id: 38, q: "The student _______ by rote, so he couldn’t answer the question.", opts: ["learnt", "have learnt", "learn", "was learning"], ans: 0, trans: "Học sinh đó đã học vẹt kiến thức, thế nên cậu ấy không thể ứng biến trả lời câu hỏi.", reason: "Hành động học xảy ra trước hành động không trả lời được ở quá khứ đơn ('couldn't answer'). Ta chia quá khứ đơn 'learnt' để chỉ sự việc diễn tả chuỗi sự kiện quá khứ." },
+            { id: 39, q: "Peter has played football _______ he was a child.", opts: ["since", "for", "so", "because"], ans: 0, trans: "Peter đã chơi bóng đá kể từ khi cậu ấy còn là một đứa trẻ.", reason: "Cấu trúc kinh điển của thì Hiện tại hoàn thành: S + have/has + V3/ed + since + S + V2/ed (quá khứ đơn). 'since' đi trước mốc thời gian quá khứ." },
+            { id: 40, q: "This is the first time I _______ ever _______ to such a beautiful village.", opts: ["have - come", "did – come", "was - coming", "have - came"], ans: 0, trans: "Đây là lần đầu tiên tớ ghé thăm một ngôi làng đẹp đến như thế này.", optsModifier: function(o){ return o; }, ans: 0, reason: "Công thức bắt buộc: This is the first time + S + have/has + V3/ed. Động từ bất quy tắc của come là come - came - come -> chọn 'have - come'." },
+            { id: 41, q: "Tina and Chris _______ together as a couple for over five years.", opts: ["have been", "were", "will be", "are"], ans: 0, trans: "Tina và Chris đã ở bên nhau như một cặp đôi được hơn 5 năm rồi.", reason: "Dấu hiệu trạng từ thời gian 'for over five years' (khoảng hơn 5 năm) chỉ hành động kéo dài từ quá khứ đến hiện tại -> chia Hiện tại hoàn thành 'have been'." },
+            { id: 42, q: "Yesterday, the students _______ an excursion to the local museum to learn about ancient civilizations.", opts: ["took", "take", "will take", "have taken"], ans: 0, trans: "Ngày hôm qua, các học sinh đã có một chuyến tham quan dã ngoại đến bảo tàng địa phương để tìm hiểu về các nền văn minh cổ đại.", reason: "Dấu hiệu trạng từ thời gian quá khứ xác định 'Yesterday' bắt buộc động từ phải chia ở thì Quá khứ đơn -> 'took' (V2 của take)." },
+            { id: 43, q: "I _______ that series several times, and it never fails to entertain me.", opts: ["will watch", "had watched", "watch", "have watched"], ans: 3, trans: "Tớ đã xem bộ phim dài tập đó vài lần rồi, và nó chưa bao giờ làm tớ thất vọng giải trí.", reason: "Diễn tả kinh nghiệm trải nghiệm bản thân làm việc gì đó được bao nhiêu lần ('several times') tính đến hiện tại -> chia Hiện tại hoàn thành 'have watched'." },
+            { id: 44, q: "I'm sorry you've missed the train, it _______ five minutes ago.", opts: ["had left", "has left", "left", "has been left"], ans: 2, trans: "Tớ rất tiếc là bạn đã bị lỡ chuyến tàu, nó đã rời ga 5 phút trước rồi.", reason: "Dấu hiệu thời gian kết thúc rõ rệt 'five minutes ago' (5 phút trước) -> chia thì Quá khứ đơn của động từ leave là 'left'." },
+            { id: 45, q: "He _______ the movie three times so far.", opts: ["watched", "will watch", "watches", "has watched"], ans: 3, trans: "Anh ấy đã xem bộ phim này 3 lần tính cho tới thời điểm hiện tại.", reason: "Dấu hiệu 'so far' (cho đến nay) đi kèm số lần thực hiện hành động ('three times') là dấu hiệu nhận biết của thì Hiện tại hoàn thành -> 'has watched'." },
+            { id: 46, q: "I _______ the new Harry Potter book now, so you can borrow my copy if you like.", opts: ["have finished", "finish", "had finished", "am finishing"], ans: 0, trans: "Bây giờ tớ đã đọc xong cuốn sách Harry Potter mới rồi, vì vậy cậu có thể mượn bản của tớ nếu muốn.", reason: "Hành động vừa mới hoàn thành xong ở hiện tại, để lại kết quả là sách đang trống cho mượn -> chia Hiện tại hoàn thành 'have finished'." },
+            { id: 47, q: "I _______ three chapters of this novel so far, and I'm really enjoying it.", opts: ["have completed", "has completed", "complete", "am completing"], ans: 0, trans: "Tớ đã hoàn thành xong 3 chương của cuốn tiểu thuyết này tính đến nay, và tớ thực sự thích nó.", reason: "Dấu hiệu 'so far' đi với chủ từ ngôi thứ nhất số ít 'I' -> dùng trợ động từ 'have' + V3 -> 'have completed'." },
+            { id: 48, q: "Before he turned 14, Mozart _______ a few lesser pieces for the piano.", opts: ["was composed", "had composed", "has composed", "would composed"], ans: 1, trans: "Trước khi cậu ấy bước sang tuổi 14, Mozart đã sáng tác một vài tác phẩm nhỏ cho đàn piano.", reason: "Hành động sáng tác xảy ra và hoàn thành trước một mốc thời gian hoặc hành động khác trong quá khứ ('Before he turned 14' - chia quá khứ đơn) -> ta chia thì Quá khứ hoàn thành (had + V3) -> 'had composed'." },
+            { id: 49, q: "She hasn’t met her family _______ a long time.", opts: ["from", "in", "for", "since"], ans: 2, trans: "Cô ấy đã không gặp gia đình của mình trong một khoảng thời gian dài rồi.", reason: "Cấu trúc hiện tại hoàn thành đi với một khoảng thời gian dài 'a long time' bắt buộc dùng giới từ 'for' (trong vòng bao lâu)." },
+            { id: 50, q: "He has gone to the UK for further education since he _______ upper secondary school.", opts: ["is finishing", "finished", "finish", "will finish"], ans: 1, trans: "Anh ấy đã sang Vương quốc Anh để học nâng cao kể từ khi anh ấy tốt nghiệp trường trung học phổ thông.", reason: "Quy tắc phối thì với since: Mệnh đề chính chia Hiện tại hoàn thành (has gone), mệnh đề sau 'since' chia thì Quá khứ đơn -> 'finished'." },
+            { id: 51, q: "I didn’t say hello because you _______ very fast.", opts: ["were walking", "walked", "have walked", "are walking"], ans: 0, trans: "Tớ đã không chào cậu vì lúc đó cậu đang đi bộ rất là nhanh.", reason: "Diễn tả nguyên nhân là một hành động đang trong quá trình diễn ra liên tục tại thời điểm phát sinh sự việc trong quá khứ -> chia Quá khứ tiếp diễn 'were walking'." },
+            { id: 52, q: "He _______ skydiving last month. It was such an exhilarating experience.", opts: ["had try", "tried", "has tried", "was trying"], ans: 1, trans: "Anh ấy đã thử chơi nhảy dù vào tháng trước. Đó quả là một trải nghiệm kích thích vui sướng.", reason: "Dấu hiệu thời gian quá khứ rõ ràng 'last month' (tháng trước) yêu cầu động từ thường chia ở dạng Quá khứ đơn V2/ed -> 'tried'." },
+            { id: 53, q: "We live in London. We _______ there for seven years.", opts: ["are living", "live", "have lived", "lived"], ans: 2, trans: "Chúng tớ sống ở Luân Đôn. Chúng tớ đã cư trú ở đó được 7 năm rồi.", reason: "Có khoảng thời gian tính đến hiện tại 'for seven years' chỉ hành động duy trì từ quá khứ đến nay -> chia Hiện tại hoàn thành 'have lived'." },
+            { id: 54, q: "Her daughter _______ a lot since she _______ to this new city.", opts: ["grown – moved", "grew - has moved", "has grown – moved", "has grown - has moved"], ans: 2, trans: "Con gái của cô ấy đã trưởng thành/lớn lên rất nhiều kể từ khi cô bé chuyển đến thành phố mới này.", reason: "Phối thì với 'since': Mệnh đề chính trước since dùng hiện tại hoàn thành ('has grown'), mệnh đề sau since chỉ cột mốc dùng quá khứ đơn ('moved')." },
+            { id: 55, q: "Where_______ you_______ on the Tet holiday last year?", opts: ["did - gone", "did – go", "do - go", "did - went"], ans: 1, trans: "Bạn đã đi đâu vào kỳ nghỉ Tết năm ngoái thế?", reason: "Câu hỏi ở thì quá khứ đơn với dấu hiệu 'last year': Đảo trợ động từ Did + S + V nguyên thể -> 'did - go'." },
+            { id: 56, q: "Has Mary listened to the song _______ 2 hours?", opts: ["yet", "ever", "for", "never"], ans: 2, trans: "Có phải Mary đã nghe bài hát này trong suốt 2 tiếng đồng hồ rồi không?", reason: "'2 hours' là một khoảng thời gian, do đó đi liền trước nó trong thì hiện tại hoàn thành là giới từ 'for'." },
+            { id: 57, q: "The company _______ recently _______ its operations to new international markets.", opts: ["was – expanding", "had - expanded", "has - expanded", "will – expand"], ans: 2, trans: "Công ty gần đây đã mở rộng hoạt động kinh doanh sang các thị trường quốc tế mới.", reason: "Trạng từ 'recently' (gần đây) là dấu hiệu nhận biết cốt lõi của thì Hiện tại hoàn thành. Chủ từ số ít 'The company' đi với 'has expanded'." },
+            { id: 58, q: "Tom can't go to school today because he _______ just _______ his leg.", opts: ["was - breaking", "will - break", "have – broken", "has - broken"], ans: 3, trans: "Tom không thể đi học ngày hôm nay bởi vì cậu ấy vừa mới làm gãy chân của mình.", reason: "Hành động vừa mới xảy ra ('just') để lại hậu quả nghiêm trọng ở hiện tại (không thể đi học) -> chia Hiện tại hoàn thành số ít 'has broken'." },
+            { id: 59, q: "I'm sorry you've missed the train, it _______ five minutes ago.", opts: ["has been left", "had left", "left", "has left"], ans: 2, trans: "Tớ tiếc là cậu lỡ tàu rồi, nó đã rời đi từ 5 phút trước.", reason: "Trùng câu hỏi số 44, dấu hiệu 'five minutes ago' biểu thị thì Quá khứ đơn -> 'left'." },
+            { id: 60, q: "I haven’t met him again since we _______ school ten years ago.", opts: ["left", "have left", "leave", "had left"], ans: 0, trans: "Tớ chưa từng gặp lại cậu ấy kể từ khi tụi tớ tốt nghiệp/rời trường học 10 năm trước.", reason: "Mệnh đề đứng sau giới từ liên kết 'since' luôn chia ở thì Quá khứ đơn nhằm làm cột mốc thời gian -> 'left'." },
+            { id: 61, q: "Hung used to go swimming during summer months when he _______ young.", opts: ["had been", "is", "has been", "was"], ans: 3, trans: "Hùng từng thường đi bơi trong suốt những tháng mùa hè khi cậu ấy còn trẻ.", reason: "Diễn tả một trạng thái sự thật trong quá khứ gắn liền với tuổi thơ 'when he was young' -> Chia động từ tobe ở quá khứ đơn số ít là 'was'." },
+            { id: 62, q: "_______ you ever _______ any of these famous specialty dishes?", opts: ["Will - try", "Have – tried", "Have -try", "Did - try"], ans: 1, trans: "Bạn đã từng bao giờ nếm thử bất kỳ món ăn đặc sản nổi tiếng nào ở đây chưa?", reason: "Câu hỏi trải nghiệm cuộc sống có từ 'ever' -> cấu trúc câu hỏi Hiện tại hoàn thành: Have/Has + S + ever + V3/ed? Chủ ngữ 'you' đi với 'Have tried'." },
+            { id: 63, q: "Last summer vacation, they _______ a tropical island and immediately fell in love with this place.", opts: ["would visit", "visited", "were visiting", "have visited"], ans: 1, trans: "Vào kỳ nghỉ hè năm ngoái, họ đã đến thăm một hòn đảo nhiệt đới và lập tức đem lòng yêu mến nơi này.", reason: "Dấu hiệu mốc chuỗi sự kiện quá khứ 'Last summer vacation' song song động từ 'fell' chia quá khứ đơn -> chia quá khứ đơn 'visited'." },
+            { id: 64, q: "Jenny has been a member of the basketball team _______ the beginning of the season.", opts: ["since", "for", "yet", "once"], ans: 0, trans: "Jenny đã là thành viên của đội bóng rổ kể từ khi mùa giải bắt đầu.", reason: "'the beginning of the season' (lúc khởi đầu mùa giải) là một mốc thời gian xác định, vì thế ta chọn giới từ 'since'." },
+            { id: 65, q: "My daughter _______ on stage once, and it was such a memorable moment for her.", opts: ["has performed", "was performing", "performed", "have performed"], ans: 0, trans: "Con gái tớ đã từng biểu diễn trên sân khấu một lần, và đó quả là một khoảnh khắc đáng nhớ đối với cô bé.", reason: "Từ 'once' ở đây nói về trải nghiệm cuộc sống tính đến thời điểm hiện tại của một người -> chia Hiện tại hoàn thành số ít 'has performed'." },
+            { id: 66, q: "Jane _______ her exam results yet, so she is feeling very anxious about how she performed.", opts: ["received", "hasn't received", "didn't receive", "hasn't receive"], ans: 1, trans: "Jane vẫn chưa nhận được kết quả thi của mình, thế nên cô ấy đang cảm thấy rất lo lắng về màn thể hiện của mình.", reason: "Dấu hiệu từ phủ định cuối câu 'yet' (vẫn chưa) là từ nhận biết độc quyền của thì Hiện tại hoàn thành dạng phủ định -> 'hasn't received' (nhớ có đuôi -ed)." },
+            { id: 67, q: "_______ hard all year, so I felt that I deserved a holiday.", opts: ["I worked", "I've worked", "I'd been working", "I work"], ans: 2, trans: "Tớ đã làm việc chăm chỉ cật lực suốt cả năm trời, vì vậy lúc đó tớ cảm thấy mình xứng đáng có một kỳ nghỉ.", reason: "Hành động làm việc chăm chỉ diễn ra liên tục kéo dài và hoàn thành trước một thời điểm/hành động khác trong quá khứ ('felt/deserved' - chia quá khứ đơn) -> chia thì Quá khứ hoàn thành tiếp diễn 'I'd been working' để nhấn mạnh tính liên tục của quá trình tạo ra kết quả quá khứ." },
+            { id: 68, q: "She has cooked dinner for us every evening since we _______ in together.", opts: ["moved", "are moving", "have moved", "move"], ans: 0, trans: "Cô ấy đã nấu bữa tối cho chúng tớ mỗi buổi tối kể từ khi chúng tớ chuyển về sống chung với nhau.", reason: "Tương tự quy tắc, mệnh đề đi liền sau từ liên kết chỉ mốc bắt đầu 'since' bắt buộc phải chia ở thì Quá khứ đơn -> 'moved'." },
+            { id: 69, q: "Christine _______ at that company since she was graduated from university.", opts: ["is working", "was working", "worked", "has worked"], ans: 3, trans: "Christine đã làm việc tại công ty đó kể từ khi cô ấy tốt nghiệp đại học.", reason: "Vế sau chứa mệnh đề cột mốc quá khứ với 'since', mệnh đề chính diễn tả hành động kéo dài duy trì kết quả đến hiện tại phải chia Hiện tại hoàn thành -> 'has worked'." },
+            { id: 70, q: "We have studied for our history exam ____________ two hours.", opts: ["for", "because", "so", "since"], ans: 0, trans: "Chúng tớ đã học bài chuẩn bị cho kỳ thi lịch sử được hai tiếng đồng hồ rồi.", reason: "'two hours' (2 tiếng) là một khoảng thời gian cụ thể làm thước đo độ dài hành động -> dùng giới từ 'for' trong thì Hiện tại hoàn thành." },
+            { id: 71, q: "She _______ the gold medal in 1986.", opts: ["wins", "has won", "won", "had won"], ans: 2, trans: "Cô ấy đã giành được huy chương vàng vào năm 1986.", reason: "Mốc năm lịch sử cố định chính xác đã kết thúc hoàn toàn trong quá khứ 'in 1986' -> dùng thì Quá khứ đơn động từ bất quy tắc win thành 'won'." },
+            { id: 72, q: "We _______ a final decision on the vacation destination yet.", opts: ["have made", "made", "didn't make", "haven't made"], ans: 3, trans: "Chúng tớ vẫn chưa đưa ra quyết định cuối cùng về địa điểm nghỉ dưỡng.", reason: "Sự xuất hiện của trạng từ 'yet' ở cuối câu khẳng định đây là câu phủ định của thì Hiện tại hoàn thành -> chủ từ số nhiều We đi với 'haven't made'." }
+        ];
+
+        // Format raw questions into options structure with letters
+        rawQuestions.forEach(item => {
+            const letters = ["A", "B", "C", "D"];
+            const optionsArray = item.opts.map((text, idx) => ({
+                text: `${letters[idx]}. ${text}`,
+                isCorrect: idx === item.ans
+            }));
+            
+            quizData.push({
+                id: item.id,
+                section: item.id <= 37 ? "Exercise 3: Vocabulary & Cultural Terms (Câu 1 - 37)" : "Exercise 3: Grammar - Tenses & Structures (Câu 38 - 72)",
+                question: item.q,
+                options: optionsArray,
+                explanation: {
+                    translation: item.trans,
+                    options: `Phân tích ngữ nghĩa lựa chọn đáp án phù hợp quy tắc từ loại và ngữ cảnh bài học học đường.`,
+                    reason: item.reason,
+                    wrongReason: `Các phương án còn lại hoàn toàn sai lệch về thì thời cấu trúc ngữ pháp học thuật hoặc không tương thích về nghĩa từ vựng của câu.`
+                }
+            });
+        });
+
+        // --- KHỞI TẠO VÀ ĐỔ DỮ LIỆU LÊN GIAO DIỆN ---
+        const container = document.getElementById('quiz-container');
+        let currentSectionName = "";
+
+        // Hàm xáo trộn đáp án ngẫu nhiên để tăng chất lượng kiểm tra trải nghiệm học sinh
+        function shuffleOptions(options) {
+            let shuffled = [...options];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        quizData.forEach((q, index) => {
+            if (q.section !== currentSectionName) {
+                currentSectionName = q.section;
+                const secTitle = document.createElement('div');
+                secTitle.className = 'section-title';
+                secTitle.innerText = currentSectionName;
+                container.appendChild(secTitle);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.id = `card-${q.id}`;
+
+            const shuffledOpts = shuffleOptions(q.options);
+            let optionsHtml = '';
+            shuffledOpts.forEach(opt => {
+                optionsHtml += `<button class="option-btn" data-correct="${opt.isCorrect}" onclick="selectOption(this, ${q.id})">${opt.text}</button>`;
+            });
+
+            card.innerHTML = `
+                <div class="question-text"><strong>Câu ${index + 1}:</strong> ${q.question}</div>
+                <div class="options-container">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${q.id}">
+                    <div class="exp-section"><div class="exp-title">🌟 Dịch nghĩa câu hỏi:</div><div class="exp-text">${q.explanation.translation}</div></div>
+                    <div class="exp-section"><div class="exp-title">💎 Phân tích bản chất câu:</div><div class="exp-text">${q.explanation.options}</div></div>
+                    <div class="exp-section"><div class="exp-title">✅ Tại sao chọn đáp án này?</div><div class="exp-text exp-highlight">${q.explanation.reason}</div></div>
+                    <div class="exp-section"><div class="exp-title">❌ Tại sao các đáp án khác SAI?</div><div class="exp-text">${q.explanation.wrongReason}</div></div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // --- ĐIỀU KHIỂN SỰ KIỆN LÀM BÀI ---
+        function selectOption(btn, qId) {
+            const card = document.getElementById(`card-${qId}`);
+            if (card.getAttribute('data-answered') === 'true') return;
+
+            const buttons = card.querySelectorAll('.option-btn');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+
+            buttons.forEach(b => {
+                b.classList.add('disabled');
+                if (b.getAttribute('data-correct') === 'true') {
+                    b.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                createConfetti();
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('shake');
+                playSound('wrong');
+                setTimeout(() => card.classList.remove('shake'), 400);
+            }
+
+            document.getElementById(`exp-${qId}`).classList.add('active');
+            card.setAttribute('data-answered', 'true');
+            card.setAttribute('data-score', isCorrect ? '1' : '0');
+        }
+
+        // --- CHẤM ĐIỂM TOÀN DIỆN BÀI THI ---
+        function gradeEntireQuiz() {
+            let totalQuestions = quizData.length;
+            let correctCount = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                const score = card.getAttribute('data-score');
+                if (score === '1') correctCount++;
+                if (!card.getAttribute('data-answered')) unansweredCount++;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            document.getElementById('score-text').innerText = `${correctCount}/${totalQuestions}`;
+
+            let comment = "";
+            if (percentage < 50) {
+                comment = "Điểm số chưa đạt kỳ vọng của môn học, con yêu hãy xem kỹ phần giải thích chi tiết có sẵn ở từng câu và luyện tập lại nhé! Cô tin con sẽ làm được. ❤️";
+            } else if (percentage <= 85) {
+                comment = "Rất tốt! Con đã nắm vững được kiến thức nền tảng cơ bản từ vựng và ngữ pháp. Hãy soát lại các câu sai để bứt phá điểm tuyệt đối nha! ✨";
+            } else {
+                comment = "Xuất sắc vượt trội! Con sở hữu tư duy Anh ngữ vô cùng tuyệt vời. Giữ vững phong độ đỉnh cao này con nhé! 🎉🏆";
+            }
+
+            if (unansweredCount > 0) {
+                comment += `\n(Lưu ý: Hiện tại vẫn còn ${unansweredCount} câu hỏi con đang bỏ trống chưa nhấn chọn đáp án đó nha!)`;
+            }
+
+            document.getElementById('comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = 'flex';
+
+            if (percentage >= 60) {
+                createConfetti();
+                setTimeout(createConfetti, 300);
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function CollegeRandom(min, max) { return Math.random() * (max - min) + min; }
+
+        // --- HIỆU ỨNG PHÁO GIẤY CONFETTI ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettis = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti() {
+            for (let i = 0; i < 55; i++) {
+                confettis.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: CollegeRandom(6, 12),
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    tilt: CollegeRandom(-10, 10),
+                    tiltAngleIncremental: CollegeRandom(-0.04, 0.04),
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettis.forEach((c, index) => {
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.x += Math.sin(c.tiltAngle);
+                c.tilt = Math.sin(c.tiltAngle - index / 3) * 15;
+
+                if (c.y > canvas.height) {
+                    confettis.splice(index, 1);
+                    return;
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 2;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
+                ctx.stroke();
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+    </script>
+</body>
+</html>
